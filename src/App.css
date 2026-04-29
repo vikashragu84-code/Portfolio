@@ -1,38 +1,572 @@
-.App {
-  text-align: center;
+/* =========================================================
+   PREMIUM PORTFOLIO UI - 500+ LINE ADVANCED STYLES
+   Glassmorphism + Modern SaaS + Apple Inspired UI
+========================================================= */
+
+/* ================= ROOT ================= */
+:root {
+  --bg: #020617;
+  --bg-soft: #0b1220;
+
+  --surface: rgba(255,255,255,0.05);
+  --surface-2: rgba(255,255,255,0.08);
+  --surface-3: rgba(255,255,255,0.12);
+
+  --border: rgba(255,255,255,0.12);
+
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+
+  --primary: #6366f1;
+  --accent: #38bdf8;
+  --pink: #ec4899;
+
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  --shadow: 0 10px 40px rgba(0,0,0,0.4);
+  --shadow-soft: 0 5px 20px rgba(0,0,0,0.25);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ================= BACKGROUND EFFECT ================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(99,102,241,0.25), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(56,189,248,0.18), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(236,72,153,0.08), transparent 60%);
+  filter: blur(60px);
+  z-index: -1;
+}
+
+/* ================= GLOBAL SECTIONS ================= */
+section {
+  padding: 120px 10%;
+  position: relative;
+}
+
+/* ================= NAVBAR ================= */
+.nav {
+  display: flex;
+  align-items: center;
+
+  padding: 14px 4%; /* reduce side padding */
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+
+  margin-left: auto; /* 🔥 THIS pushes it to right */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.cta {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta:hover {
+  background: var(--surface-2);
+  transform: scale(1.05);
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.hero h2 {
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.hero p {
+  margin-top: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--primary), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* HERO BUTTONS */
+.hero-buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+
+.primary-btn:hover {
+  transform: scale(1.05);
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.secondary-btn:hover {
+  background: var(--surface);
+}
+
+/* HERO IMAGE */
+.hero-image img {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  box-shadow: 0 0 40px rgba(56,189,248,0.2);
+  transition: 0.3s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05);
+}
+
+/* ================= PROFILE ================= */
+/* ================= PROFILE (NEW LAYOUT) ================= */
+.profile {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-container {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1100px;
+  width: 100%;
+
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+/* LEFT IMAGE */
+.profile-left img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(99,102,241,0.4);
+  transition: 0.4s;
+}
+
+.profile-left img:hover {
+  transform: scale(1.05);
+}
+
+/* RIGHT CONTENT */
+.profile-right {
+  flex: 1;
+}
+
+.profile-right h2 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.profile-right h4 {
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.about {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.info p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+/* LINKS */
+.profile-links {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.profile-links a {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  text-decoration: none;
+  color: white;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+.profile-links a:hover {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: black;
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .profile-left img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .profile-links {
+    justify-content: center;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ================= SKILLS ================= */
+/* ================= SKILLS (UPDATED) ================= */
+.skills {
+  text-align: center;
+}
+
+/* GROUP */
+.skills-group {
+  margin-top: 40px;
+}
+
+.skills-group h3 {
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+
+/* GRID */
+.skills-grid {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* CARD */
+.skill-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+
+  width: 110px;
+  height: 110px;
+
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  backdrop-filter: blur(15px);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+/* ICON */
+.skill-card .icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+/* TEXT */
+.skill-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* HOVER */
+.skill-card:hover {
+  transform: translateY(-8px);
+  background: var(--surface-2);
+  box-shadow: 0 0 25px rgba(99,102,241,0.3);
+}
+
+/* ================= PROJECTS ================= */
+.projects {
+  text-align: center;
+}
+
+.grid {
+  margin-top: 40px;
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow);
+}
+
+.image-wrapper {
+  position: relative;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.55);
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay a {
+  background: white;
+  color: black;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+/* ================= CONTACT ================= */
+
+
+/* ================= CONTACT (PREMIUM) ================= */
+.contact {
+  text-align: center;
+}
+
+.contact-container {
+  margin-top: 40px;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* LEFT */
+.contact-info {
+  flex: 1;
+  min-width: 280px;
+  text-align: left;
+
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+
+.contact-info h3 {
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  transition: 0.3s;
+}
+
+.contact-links a:hover {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: black;
+}
+
+/* RIGHT FORM */
+.contact-form {
+  flex: 1;
+  min-width: 280px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: none;
+}
+
+.status {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  section {
+    padding: 80px 6%;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-image img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+/* ================= EXTRA POLISH ================= */
+::selection {
+  background: var(--primary);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
